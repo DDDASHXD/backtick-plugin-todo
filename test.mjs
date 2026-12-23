@@ -156,12 +156,16 @@ test("packaged editor creates a real shared row and persists changes", async () 
   const doc = new Y.Doc(),
     awareness = new Awareness(doc)
   const patches = []
-  let Editor
+  let Editor, Row
   const api = {
     document: (name, views) => {
       Editor = views.editor
+      Row = views.row
     },
-    ui: { CollabPresence: () => null, ItemSharing: () => null },
+    ui: {
+      CollabPresence: ({ className }) => h("div", { className }),
+      ItemSharing: () => null,
+    },
     room: (id, callback) => {
       callback({ doc, awareness, canWrite: true, local: { id: "a" } })
       return () => {}
@@ -188,9 +192,32 @@ test("packaged editor creates a real shared row and persists changes", async () 
             revision: 1,
           },
           writable: true,
+          manageable: true,
           shellData: { user: { id: "a" }, workspaces: [] },
         }),
       ),
+    )
+    const editor = document.querySelector('[data-slot="workspace-note-editor"]')
+    assert.ok(editor.querySelector(".btr-presence + .btr-share"))
+    const toggle = document.createElement("div")
+    toggle.className = "absolute"
+    editor.after(toggle)
+    assert.ok(editor.matches(".btr:has(+ .absolute)"))
+    toggle.remove()
+    const { renderToStaticMarkup } = require("react-dom/server")
+    const label = renderToStaticMarkup(h(Row, null, "Laundry"))
+    const cards = document.createElement("section")
+    const card = (name) =>
+      `<div><div><span class="bg-workspace-paper"><svg></svg></span></div><div><div><p>${name}</p></div></div></div>`
+    cards.innerHTML =
+      card(label) + card("Ordinary") + `<a><svg></svg><span>${label}</span></a>`
+    const glyphs = cards.querySelectorAll("svg")
+    const css = strFromU8(files["client.css"])
+    const selector = css.match(/([^{}]+)\{\s*--btr-checklist:/)?.[1]
+    assert.ok(selector)
+    assert.deepEqual(
+      [...cards.querySelectorAll(selector)],
+      [glyphs[0], glyphs[2]],
     )
     await act(async () => document.querySelector(".btr-new").click())
     const title = document.querySelector("textarea")

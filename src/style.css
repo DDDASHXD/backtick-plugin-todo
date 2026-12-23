@@ -31,14 +31,26 @@
   gap: 0.65rem;
   color: var(--sidebar-foreground);
 }
+/* Backtick positions its 1.75rem comments toggle 0.75rem from each edge. */
+.btr:has(+ .absolute) .btr-header {
+  min-height: 3.25rem;
+  padding-block: 0.4rem;
+  padding-inline-end: 3.15rem;
+}
+.btr-header small {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .btr-header nav {
   flex: 1;
   min-width: 0;
   font-size: 0.875rem;
   font-weight: 500;
 }
-.btr-header a,
-.btr-header span {
+.btr-header nav a,
+.btr-header nav span {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -334,6 +346,19 @@
   .btr-header {
     gap: 0.3rem;
   }
+  .btr-share span {
+    display: none;
+  }
+  .btr .btr-share {
+    width: 1.75rem;
+    padding: 0;
+    flex-shrink: 0;
+  }
+  .btr-presence {
+    min-width: 1.75rem;
+    max-width: 36%;
+    overflow: hidden;
+  }
   .btr-summary button:not(.btr-new) {
     font-size: 0.77rem;
   }
@@ -356,4 +381,16 @@
   .btr-collapse {
     padding: 0 0.25rem;
   }
+}
+
+/* Backtick exposes the title slot. Replace only the file glyph beside
+   that slot, preserving the card menu, link and sidebar interaction. */
+div:has(> div > div > p > .btr-list-title)
+  > div
+  > span.bg-workspace-paper
+  > svg,
+a:has(> span > .btr-list-title) > svg:first-child {
+  --btr-checklist: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2 6 2 2 4-5M11 6h11M11 13h11M11 20h11'/%3E%3Ccircle cx='5' cy='13' r='2'/%3E%3Ccircle cx='5' cy='20' r='2'/%3E%3C/svg%3E");
+  background: currentColor;
+  mask: var(--btr-checklist) center / contain no-repeat;
 }

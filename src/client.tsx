@@ -166,7 +166,7 @@ function Editor({
   }
   const rendered = visible(rows, shown, folded)
   return (
-    <div className="btr">
+    <div className="btr" data-slot="workspace-note-editor">
       <header className="btr-header">
         <nav>
           <a href={"/w/" + slug}>
@@ -181,6 +181,7 @@ function Editor({
           {status || (!room && writable ? "Connecting…" : "")}
         </small>
         <CollabPresence
+          className="btr-presence"
           local={room?.local ?? null}
           peers={[...new Map(peers.map((p) => [p.user.id, p.user])).values()]}
         />
@@ -188,10 +189,11 @@ function Editor({
           <Button
             size="sm"
             className="btr-share"
+            aria-label="Share"
             onClick={() => setShare(true)}
           >
             <Icon name="share" />
-            Share
+            <span>Share</span>
           </Button>
         )}
       </header>
@@ -443,6 +445,7 @@ export default function activate(api: Client) {
     })
     .catch(() => {})
   api.document("list", {
+    row: ({ children }) => <span className="btr-list-title">{children}</span>,
     editor: (props) => <Editor key={props.note.id} {...props} api={api} />,
   })
 }

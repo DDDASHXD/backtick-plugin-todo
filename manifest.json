@@ -2,7 +2,7 @@
   "apiVersion": 3,
   "id": "notes.todo",
   "name": "Reminders",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "SKXV",
   "description": "Shared lists with nested reminders, photos, assignments, deadlines and alerts. Requires Backtick 0.0.21 or newer.",
   "license": "MIT",
