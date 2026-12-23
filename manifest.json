@@ -1,20 +1,33 @@
 {
   "apiVersion": 3,
-  "id": "template.hello",
-  "name": "Hello",
-  "version": "3.2.0",
-  "author": "Your name",
-  "description": "A workspace view, a command and an authenticated endpoint for exploring Backtick extensions.",
+  "id": "notes.todo",
+  "name": "Reminders",
+  "version": "1.0.0",
+  "author": "SKXV",
+  "description": "Shared lists with nested reminders, photos, assignments, deadlines and alerts. Requires Backtick 0.0.21 or newer.",
   "license": "MIT",
-  "repository": "https://github.com/DDDASHXD/backtick-plugin-template",
-  "view": "Open hello",
-  "presentation": {
-    "title": "Hello",
-    "scope": "workspace",
-    "icon": "plugin"
-  },
-  "scopes": [
-    "personal"
+  "repository": "https://github.com/DDDASHXD/backtick-plugin-todo",
+  "scopes": ["instance"],
+  "documents": [{ "id": "list", "label": "Reminder list" }],
+  "settings": [
+    {
+      "scope": "personal",
+      "custom": true,
+      "fields": [
+        {
+          "name": "time",
+          "label": "Date-only alerts",
+          "type": "text",
+          "maxLength": 5
+        },
+        {
+          "name": "zone",
+          "label": "Time zone",
+          "type": "text",
+          "maxLength": 80
+        }
+      ]
+    }
   ],
   "client": true,
   "server": true

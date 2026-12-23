@@ -1,40 +1,24 @@
-# Backtick extension starter
+# Reminders for Backtick
 
-Build a native extension for [Backtick](https://github.com/DDDASHXD/Backtick). This starter targets **Backtick 0.0.6+, API 3 and SDK 1.3.0**. Its three entries can run independently.
+Choose **New → Reminder list** to create a file. Click its heading to rename it. Share it from the document header. Each list has its own access rules, editing session and search results.
 
-Read the [Backtick design guide](DESIGN.md) for theme tokens, native components, layout recipes and review checks.
+## Install
 
-| Entry | Where it runs | What you can try |
-| --- | --- | --- |
-| [View](src/main.tsx) | A React root in a shadow DOM | Open **Hello** from the workspace. Check the connection to the server. |
-| [Client](src/client.ts) | The signed-in app shell | Run **Show workspace summary** in the command palette. The command reads current state each time. |
-| [Server](src/server.ts) | Backtick’s Node process | The authenticated GET handler returns the installed version. It writes no data. |
+Use Backtick **0.0.21 or later**. Install the release’s **plugin.zip** from the admin plugin store and enable it for the instance. Enable reminder push notifications on each device that should receive them. Inbox delivery works without a push subscription.
 
-## Build your first ZIP
+## Editing
 
-Use this repository as a template. Install Node 22 and npm, then run these commands from your copy.
+- Select a row to reveal the description, date, time, extra alert, people, photo and sub-reminder controls. Enter creates a sibling. Shift+Enter adds a line break.
+- Use the chevron to fold a group. Checking a parent leaves each child and its alerts alone. Show completed items to reopen them. Clearing completed items keeps unfinished descendants.
+- The sharing dialog controls access. Assigning a reminder never grants access. Assignees who lose access stop receiving alerts. An empty assignment sends alerts to every account with access, including inherited folder grants. An anonymous link has no inbox.
+- Images are resized to at most 1280 pixels on the longest side and stored as JPEGs in the document. The combined encoded image limit is 3 MB per list. People with a shared or published view can see the images.
 
-```sh
-npm ci
-npm test
-```
+## Alerts
 
-The test script typechecks, builds and exercises the packaged entries. Upload **plugin.zip** in **Admin settings → Plugin store**, review it and enable it on a disposable instance. Activate **Hello** under **Settings → Plugins**. The view should show the same version as [manifest.json](manifest.json).
+Timed deadlines and extra alerts use absolute times. A shortcut such as “30 minutes before” sets a separate timestamp. Changing the deadline leaves that timestamp in place. Date-only reminders default to 9 AM in the recipient’s time zone. Change the time or zone in **Settings → Reminders** for the workspace.
 
-**Only install trusted archives.** Native client code runs in your session. Server code runs with Backtick’s privileges as soon as the administrator enables it. Personal activation controls when the UI appears. It does not isolate code.
+Automatic time zones follow the last device that loaded the plugin. Accounts with no known zone use UTC. The web process checks every 30 seconds, including when editors are closed. After downtime it catches up on timed alerts less than 24 hours old and date-only alerts still due today. It skips completed items and trashed lists. Device push requires Backtick’s normal push setup and permission.
 
-## Try a typed document
+## Development
 
-The [separate document example](examples/document) uses its own manifest. Install examples/document/plugin.zip to try an editor, title renderer, validation and public output. The starter and example use distinct IDs. Each can be installed on its own.
-
-For fast iteration use `npm run watch` with the [local loader](docs/getting-started.md). That mode grants instance-wide trust to the configured directory.
-
-## Make it yours
-
-Change the manifest ID, name, author, license and repository before distribution. Keep the ID stable after release. Remove entries you don’t use along with their manifest switches and corresponding tests. No separate frontend server is required.
-
-- [Choose an entry and learn the lifecycle](docs/README.md)
-- [Build a document provider](docs/documents.md)
-- [Extend or replace the interface](docs/client.md)
-- [Use native services and handle HTTP](docs/server.md)
-- [Test, publish and recover](docs/packaging-and-publishing.md)
+Use Node 20.19+ or 22. Run `npm ci` and `npm test` to type-check, build plugin.zip and run the tests. The SDK comes from its versioned GitHub release. See the [provider documentation](https://github.com/DDDASHXD/backtick-plugin-template/blob/v3.3.0/docs/documents.md).

@@ -1,23 +1,28 @@
 {
-  "name": "backtick-plugin-template",
+  "name": "backtick-plugin-todo",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "backtick-plugin",
     "typecheck": "tsc --noEmit",
-    "test": "npm run typecheck && npm run build && npm run example:document && node --test test.mjs",
-    "watch": "backtick-plugin --watch",
-    "example:document": "cd examples/document && backtick-plugin"
+    "test": "npm run typecheck && npm run build && node --import tsx --test test.mjs",
+    "watch": "backtick-plugin --watch"
   },
   "devDependencies": {
-    "@backticknotes/plugin-sdk": "https://github.com/DDDASHXD/backtick-plugin-sdk/releases/download/v1.3.0/backticknotes-plugin-sdk-1.3.0.tgz",
+    "@backticknotes/plugin-sdk": "https://github.com/DDDASHXD/backtick-plugin-sdk/releases/download/v1.5.0/backticknotes-plugin-sdk-1.5.0.tgz",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "fflate": "^0.8.4",
+    "jsdom": "^26.1.0",
+    "tsx": "^4.23.16",
     "typescript": "^5.9.3"
   },
   "dependencies": {
+    "@hugeicons/core-free-icons": "^4.5.1",
+    "@hugeicons/react": "^1.1.11",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "yjs": "^13.6.33"
   }
 }
